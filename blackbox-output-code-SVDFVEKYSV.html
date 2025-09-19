@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Horario 3º ESO B</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #c3dafe 0%, #a78bfa 100%);
+    margin: 0; padding: 1rem;
+    color: #333;
+  }
+  .container {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    padding: 1.5rem;
+  }
+  h1 {
+    text-align: center;
+    color: #5b21b6;
+    margin-bottom: 1rem;
+  }
+  label {
+    font-weight: bold;
+  }
+  input[type="date"] {
+    width: 100%;
+    padding: 0.5rem;
+    margin: 0.5rem 0 1rem 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+  }
+  .day-info {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #4c1d95;
+  }
+  .clase {
+    border-left: 6px solid;
+    background: #f3e8ff;
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease;
+  }
+  .clase:hover {
+    transform: scale(1.02);
+  }
+  .asignatura {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+  }
+  .horario {
+    background: white;
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 9999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-left: 0.5rem;
+    color: #5b21b6;
+  }
+  .detalle {
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+  }
+  .detalle span {
+    font-weight: 600;
+  }
+  a.profesor {
+    color: #7c3aed;
+    text-decoration: none;
+  }
+  a.profesor:hover {
+    text-decoration: underline;
+  }
+  .no-clases {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #6b7280;
+    margin-top: 2rem;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>📚 Horario 3º ESO B</h1>
+    <label for="fecha">Selecciona una fecha:</label>
+    <input type="date" id="fecha" />
+    <div class="day-info" id="dayInfo"></div>
+    <div id="horarioContainer"></div>
+  </div>
+
+<script>
+  const horario = {
+    "Lunes": [
+      {"inicio": "8:15", "fin": "9:10", "asignatura": "Lengua Castellana y Literatura", "profesor": "Kevin Cañamero Ranz", "aula": "3º ESO B"},
+      {"inicio": "9:10", "fin": "10:05", "asignatura": "Matemáticas", "profesor": "Arancha Alonso Andrés", "aula": "3º ESO B"},
+      {"inicio": "10:05", "fin": "11:00", "asignatura": "Música", "profesor": "Nuria Pascasio Monzón", "aula": "3º ESO A"},
+      {"inicio": "11:30", "fin": "12:25", "asignatura": "Inglés", "profesor": "Miguel Ángel García Antón", "aula": "3º ESO B"},
+      {"inicio": "12:25", "fin": "13:20", "asignatura": "Física y Química", "profesor": "Roberto González Alonso", "aula": "3º ESO B"},
+      {"inicio": "13:20", "fin": "14:15", "asignatura": "Educación en Valores Cívicos y Éticos", "profesor": "Fernando Martínez Herrero", "aula": "3º ESO B"},
+    ],
+    "Martes": [
+      {"inicio": "8:15", "fin": "9:10", "asignatura": "Biología y Geología", "profesor": "Ana Illera", "aula": "3º ESO B"},
+      {"inicio": "9:10", "fin": "10:05", "asignatura": "Lengua Castellana y Literatura", "profesor": "Kevin Cañamero Ranz", "aula": "3º ESO B"},
+      {"inicio": "10:05", "fin": "11:00", "asignatura": "Matemáticas", "profesor": "Arancha Alonso Andrés", "aula": "3º ESO B"},
+      {"inicio": "11:30", "fin": "12:25", "asignatura": "Música", "profesor": "Nuria Pascasio Monzón", "aula": "3º ESO B"},
+      {"inicio": "12:25", "fin": "13:20", "asignatura": "Geografía e Historia", "profesor": "María Tordera Castro", "aula": "3º ESO B"},
+      {"inicio": "13:20", "fin": "14:15", "asignatura": "Inglés", "profesor": "Miguel Ángel García Antón", "aula": "3º ESO B"},
+    ],
+    "Miércoles": [
+      {"inicio": "8:15", "fin": "9:10", "asignatura": "Geografía e Historia", "profesor": "María Tordera Castro", "aula": "3º ESO B"},
+      {"inicio": "9:10", "fin": "10:05", "asignatura": "Inglés", "profesor": "Miguel Ángel García Antón", "aula": "3º ESO B"},
+      {"inicio": "10:05", "fin": "11:00", "asignatura": "IAEE/CM/🇫🇷/Robótica", "profesor": "Inmaculada/Carmen/María", "aula": ""},
+      {"inicio": "11:30", "fin": "13:20", "asignatura": "Tecnología y Digitalización", "profesor": "Belén Miguélez Martínez", "aula": "3º ESO B"},
+      {"inicio": "13:20", "fin": "14:15", "asignatura": "Educación Física", "profesor": "Raúl Montoya", "aula": "POLIDEPORTIVO"},
+    ],
+    "Jueves": [
+      {"inicio": "8:15", "fin": "9:10", "asignatura": "Lengua Castellana y Literatura", "profesor": "Kevin Cañamero Ranz", "aula": "3º ESO B"},
+      {"inicio": "9:10", "fin": "10:05", "asignatura": "IAEE/CM/🇫🇷/Robótica", "profesor": "Inmaculada/Carmen/María", "aula": "3ºA/3ºC/3ºB/Aula de Informática"},
+      {"inicio": "10:05", "fin": "11:00", "asignatura": "Educación Física", "profesor": "Raúl Montoya", "aula": "POLIDEPORTIVO"},
+      {"inicio": "11:30", "fin": "12:25", "asignatura": "Tutoría", "profesor": "Arancha Alonso Andrés", "aula": "3º ESO B"},
+      {"inicio": "12:25", "fin": "13:20", "asignatura": "Biología y Geología", "profesor": "Ana Illera", "aula": "3º ESO B"},
+      {"inicio": "13:20", "fin": "14:15", "asignatura": "Matemáticas", "profesor": "Arancha Alonso Andrés", "aula": "3º ESO B"},
+    ],
+    "Viernes": [
+      {"inicio": "8:15", "fin": "9:10", "asignatura": "Música", "profesor": "Nuria Pascasio Monzón", "aula": "3º ESO A"},
+      {"inicio": "9:10", "fin": "10:05", "asignatura": "Matemáticas", "profesor": "Arancha Alonso Andrés", "aula": "3º ESO B"},
+      {"inicio": "10:05", "fin": "11:00", "asignatura": "Lengua Castellana y Literatura", "profesor": "Kevin Cañamero Ranz", "aula": "3º ESO B"},
+      {"inicio": "11:30", "fin": "12:25", "asignatura": "Física y Química", "profesor": "Roberto González Alonso", "aula": "3º ESO B"},
+      {"inicio": "12:25", "fin": "13:20", "asignatura": "Religión", "profesor": "Imanol Ayerbe Aramburu", "aula": "3º ESO B"},
+      {"inicio": "13:20", "fin": "14:15", "asignatura": "Geografía e Historia", "profesor": "María Tordera Castro", "aula": "3º ESO B"},
+    ],
+  };
+
+  const emailsProfesores = {
+    "Kevin Cañamero Ranz": "kevin@maristasccv.es",
+    "Arancha Alonso Andrés": "aalonso@maristasccv.es",
+    "Nuria Pascasio Monzón": "pascasio@maristasccv.es",
+    "Miguel Ángel García Antón": "miguelangel@maristasccv.es",
+    "Roberto González Alonso": "rgonzalez@maristasccv.es",
+    "Fernando Martínez Herrero": "fmartinez@maristasccv.es",
+    "Ana Illera": "aillera@maristasccv.es",
+    "María Tordera Castro": "tordera@maristasccv.es",
+    "Raúl Montoya": "montoya@maristasccv.es",
+    "Imanol Ayerbe Aramburu": "iayerbe@maristasccv.es",
+    "Belén Miguélez Martínez": "bmiguelez@maristasccv.es",
+    "Inmaculada": "inmaculadagarcia@maristasccv.es",
+    "Carmen": "ccastro@maristasccv.es",
+    "María": "mariablanco@maristasccv.es",
+  };
+
+  const diasSemana = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+
+  const fechaInput = document.getElementById('fecha');
+  const dayInfo = document.getElementById('dayInfo');
+  const horarioContainer = document.getElementById('horarioContainer');
+
+  function obtenerDiaSemana(fechaStr) {
+    const fecha = new Date(fechaStr + "T00:00:00");
+    return diasSemana[fecha.getDay()];
+  }
+
+  function limpiarHorario() {
+    horarioContainer.innerHTML = '';
+  }
+
+  function crearElemento(clase, colorClass) {
+    const div = document.createElement('div');
+    div.className = 'clase';
+    div.style.borderColor = colorClass;
+
+    const asignatura = document.createElement('div');
+    asignatura.className = 'asignatura';
+    asignatura.textContent = clase.asignatura;
+
+    const horarioSpan = document.createElement('span');
+    horarioSpan.className = 'horario';
+    horarioSpan.textContent = `${clase.inicio} - ${clase.fin}`;
+
+    asignatura.appendChild(horarioSpan);
+    div.appendChild(asignatura);
+
+    const detalles = document.createElement('div');
+    detalles.className = 'detalle';
+
+    // Profesor con enlaces mailto
+    const profesorSpan = document.createElement('span');
+    profesorSpan.innerHTML = '<strong>Profesor:</strong> ';
+
+    const profesores = clase.profesor.split('/');
+    profesores.forEach((prof, i) => {
+      const profTrim = prof.trim();
+      const email = emailsProfesores[profTrim];
+      if(email) {
+        const a = document.createElement('a');
+        a.href = `mailto:${email}`;
+        a.textContent = profTrim;
+        a.className = 'profesor';
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        profesorSpan.appendChild(a);
+      } else {
+        profesorSpan.appendChild(document.createTextNode(profTrim));
+      }
+      if(i < profesores.length -1) {
+        profesorSpan.appendChild(document.createTextNode(', '));
+      }
+    });
+
+    detalles.appendChild(profesorSpan);
+
+    const aulaSpan = document.createElement('div');
+    aulaSpan.innerHTML = `<strong>Aula:</strong> ${clase.aula || 'Por determinar'}`;
+    detalles.appendChild(aulaSpan);
+
+    div.appendChild(detalles);
+
+    return div;
+  }
+
+  function getColorForSubject(subject) {
+    const colors = [
+      '#3b82f6', // blue-500
+      '#10b981', // green-500
+      '#8b5cf6', // purple-500
+      '#facc15', // yellow-400
+      '#ec4899', // pink-500
+      '#6366f1', // indigo-500
+      '#f97316', // orange-500
+      '#14b8a6', // teal-500
+    ];
+    let hash = 0;
+    for(let i=0; i<subject.length; i++) {
+      hash = subject.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    return colors[Math.abs(hash) % colors.length];
+  }
+
+  function mostrarHorario() {
+    const fecha = fechaInput.value;
+    if(!fecha) {
+      dayInfo.textContent = 'Por favor, selecciona una fecha.';
+      limpiarHorario();
+      return;
+    }
+    const dia = obtenerDiaSemana(fecha);
+    dayInfo.textContent = `${dia} - ${fecha}`;
+
+    const clases = horario[dia];
+    limpiarHorario();
+
+    if(!clases || clases.length === 0) {
+      horarioContainer.innerHTML = `<div class="no-clases">${(dia === 'Sábado' || dia === 'Domingo') ? '¡Es fin de semana! No hay clases.' : 'No hay clases programadas para este día.'}</div>`;
+      return;
+    }
+
+    clases.forEach(clase => {
+      const color = getColorForSubject(clase.asignatura);
+      const claseElem = crearElemento(clase, color);
+      horarioContainer.appendChild(claseElem);
+    });
+  }
+
+  fechaInput.value = new Date().toISOString().split('T')[0];
+  mostrarHorario();
+
+  fechaInput.addEventListener('change', mostrarHorario);
+</script>
+</body>
+</html>
